@@ -1,0 +1,14 @@
+---
+title: "About"
+---
+
+Placeholder: biography.
+
+## Positions
+
+- Placeholder: years, position, institution
+- Placeholder: years, position, institution
+
+## Contact
+
+Placeholder: e-mail address and visiting address.

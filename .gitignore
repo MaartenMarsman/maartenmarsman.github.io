@@ -1,0 +1,15 @@
+# Quarto
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+# R
+.Rproj.user
+.Rhistory
+.RData
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/

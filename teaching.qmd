@@ -1,0 +1,14 @@
+---
+title: "Teaching"
+---
+
+Placeholder: a short introduction to teaching.
+
+## Courses
+
+- Placeholder: course name, programme, period
+- Placeholder: course name, programme, period
+
+## Supervision
+
+Placeholder: information for students looking for a thesis or PhD project.

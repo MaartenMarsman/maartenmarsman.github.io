@@ -1,0 +1,11 @@
+/*-- scss:defaults --*/
+$link-color: #39729E;
+$link-decoration: none;
+$text-muted: #6a737b;
+
+/*-- scss:rules --*/
+
+/* Remove heading bottom borders */
+.content h2 {
+  border-bottom: none;
+}

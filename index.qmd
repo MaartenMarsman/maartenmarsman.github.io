@@ -1,0 +1,97 @@
+---
+pagetitle: "Maarten Marsman"
+page-layout: custom
+section-divs: false
+toc: false
+css: index.css
+description: |
+  Personal website of Maarten Marsman.
+hide-description: true
+---
+
+:::::: {.hero-banner}
+
+::::: {.content-block .py-4}
+
+:::: {.hero-text}
+# Maarten Marsman {.mt-1}
+
+### Placeholder: position and affiliation
+
+- Placeholder: first research interest
+- Placeholder: second research interest
+- Placeholder: third research interest
+
+### Placeholder: one sentence about the work.
+
+::: {.grid .gap-3 .pb-3 .pt-4}
+::: {.g-col-12 .g-col-sm-4}
+[Research](research.qmd){.btn-action-primary .btn-action .btn .btn-lg .w-100 role="button"}
+:::
+::: {.g-col-12 .g-col-sm-4 .mb-2}
+[Publications](publications.qmd){.btn-action .btn-secondary .btn .btn-lg .w-100 role="button"}
+:::
+::: {.g-col-12 .g-col-sm-4 .mb-2}
+[Software](software.qmd){.btn-action .btn-secondary .btn .btn-lg .w-100 role="button"}
+:::
+:::
+
+::::
+
+::: {.hero-image}
+![](images/portrait-placeholder.svg){width="250px" fig-alt="Placeholder for a portrait photo."}
+:::
+
+:::::
+
+::::::
+
+:::::: {.alt-background}
+::::: {.content-block}
+
+:::: {.features}
+
+::: {.feature}
+### [Research](research.qmd)
+
+Placeholder: one line about the research lines.
+:::
+
+::: {.feature}
+### [Publications](publications.qmd)
+
+Placeholder: one line about the publication list.
+:::
+
+::: {.feature}
+### [Software](software.qmd)
+
+Placeholder: one line about the software.
+:::
+
+::: {.feature}
+### [Teaching](teaching.qmd)
+
+Placeholder: one line about courses and supervision.
+:::
+
+::::
+
+:::::
+::::::
+
+:::::: {.get-started}
+::::: {.content-block}
+
+### News
+
+**YYYY-MM-DD**: Placeholder news item.
+
+**YYYY-MM-DD**: Placeholder news item.
+
+### Contact
+
+Placeholder: e-mail address and visiting address.
+
+:::::
+::::::
