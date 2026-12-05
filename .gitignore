@@ -8,6 +8,20 @@
 .Rhistory
 .RData
 
+# The CV is built from cv/marsman-cv.tex on every publish; the PDF and LaTeX's
+# intermediate files are not stored.
+/cv/*.pdf
+/cv/private/
+/cv/*.aux
+/cv/*.bbl
+/cv/*.bcf
+/cv/*.blg
+/cv/*.fdb_latexmk
+/cv/*.fls
+/cv/*.log
+/cv/*.out
+/cv/*.run.xml
+
 # OS
 .DS_Store
 

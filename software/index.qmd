@@ -1,0 +1,53 @@
+---
+title: "Software"
+---
+
+<!-- The descriptions are taken from the CV of September 2026; the one of bvarnet from the BGM Lab website, the one of designbgm from its DESCRIPTION file (version 0.3.0). -->
+
+::: {.software-list}
+
+::: {.software-item}
+::: {.software-logo}
+![](../images/software/bgms.svg){fig-alt="bgms hex sticker"}
+:::
+::: {}
+### bgms
+
+[Lead developer]{.software-role}
+
+Bayesian inference and structure learning for Markov random field graphical models of binary, ordinal, continuous, and mixed variables. It implements No-U-Turn sampling and reversible-jump-type procedures for Bayesian edge and effect selection, with C++ backends and parallel computation.
+
+::: {.link-row}
+[<i class="bi bi-book" aria-hidden="true"></i> Documentation](https://bayesian-graphical-modelling-lab.github.io/bgms/)
+[<i class="bi bi-box-seam" aria-hidden="true"></i> CRAN](https://cran.r-project.org/package=bgms)
+[<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/Bayesian-Graphical-Modelling-Lab/bgms)
+:::
+:::
+:::
+
+:::
+
+## Contributions
+
+| Software | My part | |
+|---|---|---|
+| JASP | Member of the initial development team (2014–2017). My lab designed and maintains its Bayesian graphical modeling components. | [jasp-stats.org](https://jasp-stats.org) |
+| multibridge | Bridge sampling for constrained multinomial and binomial models. I helped design its core algorithms. | [CRAN](https://CRAN.R-project.org/package=multibridge) |
+
+: {tbl-colwidths="[18,62,20]"}
+
+## From the lab
+
+Packages written by members of the [BGM Lab](https://bayesiangraphicalmodeling.com).
+
+| Software | What it does | |
+|---|---|---|
+| easybgm | Visualization and extraction tools for Bayesian graphical models fitted with bgms, BDgraph, or BGGM. | [CRAN](https://cran.r-project.org/package=easybgm) |
+| designbgm | Sample size planning for Bayesian graphical models, given a prior elicited from a previous study. It currently supports Gaussian graphical models. | [GitHub](https://github.com/Bayesian-Graphical-Modelling-Lab/designbgm) |
+| bvarnet | Bayesian estimation of multilevel vector autoregressive (VAR) models with Stan, for the dynamic networks of intensive longitudinal data. | [CRAN](https://cran.r-project.org/package=bvarnet) |
+
+: {tbl-colwidths="[18,62,20]"}
+
+## Earlier packages
+
+rbinnet and dmhBGM preceded bgms and are superseded by it. Their code is on [GitHub](https://github.com/MaartenMarsman).

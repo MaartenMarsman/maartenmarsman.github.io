@@ -1,0 +1,505 @@
+% Curriculum vitae of Maarten Marsman.
+%
+% Build the public version with scripts/build-cv.sh (from the site folder), or
+% with
+%   latexmk -lualatex marsman-cv.tex
+% The publication lists are drawn from ../publications.bib. Nothing in them is
+% typed here: add or correct a paper in that file and rebuild.
+% The papers under "Selected publications" are the ones marked
+% keywords = {selected} in that file, the same ones the homepage shows.
+
+\documentclass[10pt,a4paper]{article}
+
+% There are two versions. The public one is on the website. The full one also
+% prints the parts kept in cv/private/; build it with
+%   sh scripts/build-cv.sh full
+% That folder, which also receives the full PDF, is neither published nor stored
+% on GitHub.
+\newif\iffullcv
+\ifdefined\fullcv \fullcvtrue \fi
+
+\usepackage[a4paper,left=21mm,right=21mm,top=18mm,bottom=22mm]{geometry}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+% ---------------------------------------------------------------- Typefaces
+% The same families as the website: Source Sans 3 for text, Source Serif 4
+% for the name and the headings. Both ship with TeX Live.
+\usepackage{fontspec}
+\setmainfont{SourceSans3}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-RegularIt,
+  BoldFont       = *-Semibold,
+  BoldItalicFont = *-SemiboldIt]
+\newfontfamily\headfont{SourceSerif4}[
+  Extension      = .otf,
+  UprightFont    = *-Semibold,
+  ItalicFont     = *-SemiboldIt,
+  BoldFont       = *-Bold]
+\usepackage{microtype}
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+
+% ---------------------------------------------------------------- Colours
+\usepackage{xcolor}
+\definecolor{mmaccent}{HTML}{8A2B3C}  % the burgundy of the website
+\definecolor{mmmuted}{HTML}{55595D}
+\definecolor{mmrule}{HTML}{CFCFCF}
+
+% ---------------------------------------------------------------- Headings
+\usepackage{titlesec}
+\titleformat{\section}{\headfont\Large\color{mmaccent}}{}{0pt}{}%
+  [\vspace{1pt}{\color{mmrule}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{16pt}{7pt}
+\titleformat{\subsection}{\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+% A heading is not left alone at the foot of a page.
+\usepackage{needspace}
+\newcommand{\cvsection}[1]{\Needspace{7\baselineskip}\section{#1}}
+\newcommand{\cvsubsection}[1]{\Needspace{5\baselineskip}\subsection{#1}}
+
+% ---------------------------------------------------------------- Lists
+\usepackage{enumitem}
+\newlength{\datecol}
+\setlength{\datecol}{27mm}
+% A list with the dates in a column on the left. An entry is not broken across
+% two pages.
+\usepackage{ragged2e}
+\newlist{dated}{description}{1}
+\makeatletter
+\setlist[dated]{style=multiline, leftmargin=\datecol, topsep=2pt, itemsep=4pt,
+  parsep=0pt, font=\normalfont\color{mmmuted},
+  before={\RaggedRight\interlinepenalty\@M}}
+\setlist[itemize]{leftmargin=1.1em, topsep=2pt, itemsep=1pt, parsep=0pt,
+  label={\color{mmmuted}\textbullet},
+  before={\@itempenalty\@M\@beginparpenalty\@M}}
+\makeatother
+\newcommand{\detail}[1]{{\color{mmmuted}#1}}
+% A software entry: name and role, description, links. Kept on one page.
+\newenvironment{software}{\par\interlinepenalty=10000\relax}{\par}
+
+% ---------------------------------------------------------------- Links, footer
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle  = {Curriculum vitae of Maarten Marsman},
+  pdfauthor = {Maarten Marsman}}
+\newcommand{\link}[2]{\href{#1}{\color{mmaccent}#2}}
+\newcommand{\updated}{\ifcase\month\or January\or February\or March\or April\or
+  May\or June\or July\or August\or September\or October\or November\or
+  December\fi\ \the\year}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{mmmuted}Maarten Marsman \textperiodcentered{} Curriculum vitae}
+\fancyfoot[R]{\footnotesize\color{mmmuted}\thepage\ of \pageref*{LastPage}}
+
+% ---------------------------------------------------------------- Publications
+\usepackage[style=apa, backend=biber, sorting=ydnt, doi=false, url=false,
+  eprint=false]{biblatex}
+\addbibresource{../publications.bib}
+\nocite{*}
+% Titles are stored in the file as they should appear, so they are not recased.
+\DeclareFieldFormat{apacase}{#1}
+% No "2017a, 2017b" behind the year.
+\AtEveryBibitem{\clearfield{extradate}}
+% My own name in semibold.
+\renewcommand*{\mkbibnamefamily}[1]{\ifdefstring{\namepartfamily}{Marsman}{\textbf{#1}}{#1}}
+\renewcommand*{\mkbibnamegiven}[1]{\ifdefstring{\namepartfamily}{Marsman}{\textbf{#1}}{#1}}
+% Submitted manuscripts stay out of the CV; they are on the website. biblatex-apa
+% discards pubstate when an entry has a year, so they are given a keyword first.
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldsource=pubstate, match=\regexp{\Asubmitted\Z}, final]
+      \step[fieldset=keywords, fieldvalue={,submitted}, append]
+    }
+  }
+}
+% A list numbered from the total down to 1, newest first. The total of each list
+% is written to the .aux file and read back on the next LaTeX run.
+% (biblatex-apa files @incollection entries under the type inbook.)
+\newcounter{printed}
+\makeatletter
+\newcommand{\cvtotal}[1]{\@ifundefined{cv@total@#1}{0}{\csname cv@total@#1\endcsname}}
+\newcommand{\cvsavetotal}[1]{%
+  \immediate\write\@auxout{\string\gdef\string\cv@total@#1{\arabic{printed}}}}
+\makeatother
+\defbibenvironment{countdown}
+  {\list{\makebox[\labelwidth][r]{\color{mmmuted}%
+       \the\numexpr\cvtotal{\cvlistname}-\value{printed}+1\relax.}}
+     {\setlength{\labelwidth}{7mm}\setlength{\labelsep}{3mm}%
+      \setlength{\leftmargin}{10mm}\setlength{\itemsep}{3.5pt}%
+      \setlength{\parsep}{0pt}\setlength{\topsep}{2pt}}}
+  {\endlist}
+  {\stepcounter{printed}\item}
+% \countdownlist{name}{filter}: print the entries that pass the filter.
+\newcommand{\countdownlist}[2]{%
+  \def\cvlistname{#1}\setcounter{printed}{0}%
+  \printbibliography[heading=none, env=countdown, notkeyword=submitted, #2]%
+  \cvsavetotal{#1}}
+% Publication entries are set ragged right, so that titles are not hyphenated,
+% and an entry is not broken across two pages.
+\AtBeginBibliography{\raggedright}
+\appto\bibsetup{\interlinepenalty=10000\relax}
+% A plain list with a hanging indent.
+\defbibenvironment{hanging}
+  {\list{}
+     {\setlength{\leftmargin}{6mm}\setlength{\itemindent}{-6mm}%
+      \setlength{\itemsep}{3.5pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}}}
+  {\endlist}
+  {\item}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Header
+\begin{minipage}[b]{0.7\textwidth}
+{\headfont\fontsize{25}{29}\selectfont\color{mmaccent}Maarten Marsman\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.28\textwidth}
+\raggedleft\color{mmmuted}Curriculum vitae\\\updated\par
+\end{minipage}
+
+\vspace{2pt}
+{\large\bfseries Assistant Professor \textperiodcentered{} Psychological Methods, University of Amsterdam\par}
+\vspace{2pt}
+{\color{mmmuted}%
+\link{mailto:m.marsman@uva.nl}{m.marsman@uva.nl}\quad\textperiodcentered\quad
+\link{https://maartenmarsman.com}{maartenmarsman.com}\quad\textperiodcentered\quad
+\link{https://bayesiangraphicalmodeling.com}{bayesiangraphicalmodeling.com}\par}
+\vspace{2pt}
+
+% ---------------------------------------------------------------- Profile
+\cvsection{Profile}
+
+My research focuses on the Bayesian quantification of model uncertainty in
+network psychometrics. I develop computational methods for Bayesian inference
+and structure learning in graphical models with high-dimensional model spaces.
+I work primarily with discrete Markov random fields, whose normalizing
+constants are intractable, but also with continuous Markov random fields, whose
+prior distributions are computationally intractable. My work spans algorithm
+design, method development, and applied modeling.
+
+\cvsection{Selected methodological publications and software}
+
+Selected publications on Bayesian graphical models, network psychometrics, and
+computational inference. The complete publication list follows later in this
+document.
+
+\printbibliography[heading=none, env=hanging, keyword=selected]
+
+These methods are implemented in the bgms R package (see the Software section
+below).
+
+\begin{list}{}{\setlength{\leftmargin}{6mm}\setlength{\itemindent}{-6mm}\setlength{\topsep}{2pt}}
+\item \textbf{Marsman, M.}, \& van den Bergh, D. (2026). \textit{bgms: Bayesian
+analysis of graphical models}. R package version 0.2.0.0.
+\link{https://CRAN.R-project.org/package=bgms}{https://CRAN.R-project.org/package=bgms}
+\end{list}
+
+% ---------------------------------------------------------------- Appointments
+\cvsection{Academic appointments}
+
+\begin{dated}
+\item[2017–present] \textbf{Assistant Professor}, Psychological Methods, University of Amsterdam
+  \begin{itemize}
+  \item Lead an independent research program in computational and Bayesian
+        graphical modeling, including algorithm design and statistical
+        software development
+  \item Supervise graduate students and postdoctoral researchers in these areas
+  \end{itemize}
+\item[2018–2019] \textbf{Research Fellow}, Institute for Advanced Studies, University of Amsterdam
+  \begin{itemize}
+  \item Conducted interdisciplinary research on computational models of
+        cognitive development
+  \item Developed network models for heterogeneous binary data (idiographic
+        Ising and divide and color models)
+  \end{itemize}
+\item[2014–2017] \textbf{Postdoctoral Research Fellow}, Psychological Methods, University of Amsterdam
+  \begin{itemize}
+  \item Conducted research on Bayesian statistical inference and model
+        comparison in psychology, focusing on Bayes factor development and
+        computation
+  \item Contributed to the early development of JASP and its core Bayesian
+        analysis modules
+  \item Designed and implemented Bayesian methods for substantive
+        psychological problems
+  \end{itemize}
+\item[2009–2014] \textbf{PhD Candidate} (0.6 FTE), Research Methodology, Measurement, and Data Analysis, University of Twente
+  \begin{itemize}
+  \item Developed computational and statistical methods for large-scale
+        educational survey data and multilevel item response models
+  \item Began my work on Ising models, including low-rank methods for
+        graphical models
+  \end{itemize}
+\item[2009–2014] \textbf{Junior Test Expert} (0.4 FTE), Cito Psychometric Research Centre, Arnhem
+  \begin{itemize}
+  \item Conducted psychometric analyses for national high-stakes examinations
+  \item Performed test equating, scaling, and quality control
+  \end{itemize}
+\end{dated}
+
+% ---------------------------------------------------------------- Education
+\cvsection{Education}
+
+\begin{dated}
+\item[2023] \textbf{Superb Supervision Certificate}, University of Amsterdam
+\item[2021] \textbf{University Teaching Qualification (BKO)}, University of Amsterdam
+\item[2014] \textbf{PhD, Research Methodology, Measurement and Data Analysis}, University of Twente\\*
+  Dissertation: ``Plausible Values in Statistical Inference.'' Supervisors: C. Glas, G. Maris, and T. Bechger.
+\item[2008] \textbf{MSc (cum laude), Social Systems Evaluation and Survey Research}, University of Twente\\*
+  Master's thesis: ``Multilevel IRT in the national assessment of listening ability.'' Supervisor: C. Glas.
+\end{dated}
+
+% ---------------------------------------------------------------- Grants and awards
+\cvsection{Research grants and awards}
+
+Total funding over €4.2M, of which over €2.8M as main applicant.
+
+\cvsubsection{Personal grants}
+
+\begin{dated}
+\item[2024] \textbf{NWO Vidi Grant} (€850,000)\\*
+  Robust Inference for Dynamic Network Models
+\item[2022] \textbf{ERC Starting Grant} (€1,500,000)\\*
+  A New Bayesian Foundation for Psychometric Network Modelling
+\item[2017] \textbf{NWO Veni Grant} (€250,000)\\*
+  The Psychometrics of Learning
+\end{dated}
+
+\cvsubsection{Collaborative grants}
+
+\begin{dated}
+\item[2025] \textbf{Hanarth Foundation Project Grant} (€497,309), co-applicant\\*
+  FAIR-CARE: From AI-powered symptom networks to relief in cancer related fatigue\\*
+  \detail{With L. Douw, Amsterdam UMC; H. van Laarhoven, Amsterdam UMC}
+\item[2022] \textbf{Amsterdam Brain and Cognition Project Grant} (€250,000), principal investigator\\*
+  More than the sum of parts: Exploiting the synergy between psychological and brain networks\\*
+  \detail{With A. Schrantee, Amsterdam UMC; T. Blanken, University of Amsterdam}
+\item[2019] \textbf{Centre for Urban Mental Health PhD Grant} (€440,000), co-applicant\\*
+  Developing a network theory of addiction and depression in an urban population\\*
+  \detail{With R. van Holst, Amsterdam UMC; J. Luigjes, Amsterdam UMC; A. Goudriaan, Amsterdam UMC}
+\item[2017] \textbf{NWO Research Talent Grant} (€224,200), co-applicant\\*
+  Blinded Analysis as a Cure for the Crisis of Confidence\\*
+  \detail{PI: E.-J. Wagenmakers}
+\item[2015] \textbf{NWO IOPS PhD Grant} (€200,000), co-applicant\\*
+  Bayesian Inference for Ordinal Data in Psychology\\*
+  \detail{PI: E.-J. Wagenmakers}
+\end{dated}
+
+\cvsubsection{Workshop grants}
+
+\begin{dated}
+\item[2024] \textbf{NWO Scientific Meetings \& Consultations Grant} (€6,000), main applicant\\*
+  Bayesian Methods for the Social Sciences II workshop
+\item[2024] \textbf{Social and Behavioural Data Science Centre Workshop Grant} (€2,500), main applicant\\*
+  Bayesian Methods for the Social Sciences II workshop
+\end{dated}
+
+\cvsubsection{Awards and honors}
+
+\begin{dated}
+\item[2024] \textbf{Early Career Award}, Psychometric Society
+\item[2023] \textbf{Tanaka Award for Best Article}, Society for Multivariate Experimental Psychology
+\item[2013] \textbf{Best Junior Presenter Award}, Psychometric Society
+\end{dated}
+
+% ---------------------------------------------------------------- Teaching
+\cvsection{Teaching and course development}
+
+\cvsubsection{Core courses (coordinator and developer)}
+
+\begin{dated}
+\item[2026–present] \textbf{Computational Methods}, Research Master's Psychology
+\item[2015–present] \textbf{Bayesian Statistics}, Bachelor specialization Psychological Methods
+\item[2023–2026] \textbf{Computational Methods 1 \& 2}, Research Master's Psychology
+\item[2021–2023] \textbf{Psychometrics}, Behavioral Data Science Master's program
+\item[2016–2020] \textbf{Mathematical Statistics}, Research Master's Psychology
+\end{dated}
+
+\cvsubsection{Advanced workshops and graduate teaching}
+
+\begin{dated}
+\item[2023–present] \textbf{Bayesian Graphical Modeling}, IOPS graduate school course
+\item[2023–present] \textbf{Bayesian Graphical Modeling Workshops}, Psychosystems Network Analysis Summer and Winter Schools
+\item[2015] \textbf{Bayesian Statistics}, EPOS Graduate Summer School
+\end{dated}
+
+\cvsubsection{Supervision}
+
+\begin{dated}
+\item[2015–present] Supervision of Research Master theses and internships in Bayesian, computational, and statistical modeling
+\item[2020–present] Supervision of external internships, Behavioral Data Science Master's program
+\end{dated}
+
+% ---------------------------------------------------------------- Service
+\cvsection{Academic service and committee work}
+
+\cvsubsection{Research Master's Psychology}
+
+\begin{dated}
+\item[2023–present] Member, curriculum committee
+\item[2023–present] Member, ``visible learning lines'' committee
+\item[2021–2024] Member, thesis committee
+\end{dated}
+
+\cvsubsection{Psychological Methods Unit}
+
+\begin{dated}
+\item[2019–2023] Coordinator, course scheduling and program planning
+\item[2020–2022] Member, daily governing board, education coordination committee
+\end{dated}
+
+\cvsubsection{Research community organization}
+
+\begin{dated}
+\item[2023–present] Scientific committee member and local organizer (Amsterdam edition), biennial Bayesian Methods for the Social Sciences workshop
+\end{dated}
+
+\cvsubsection{PhD evaluation}
+
+\begin{dated}
+\item[2019–present] Member, PhD review and evaluation committees (University of Amsterdam)\\*
+  External PhD examiner, University of Melbourne; University of Tasmania; University of Palermo\\*
+  PhD thesis committees for František Bartoš; Jonas Haslbeck; Ria Hoekstra; Jolanda Kossakowski; Riet van Bork; Lucas Vogels.
+\end{dated}
+
+\cvsubsection{Editorial board memberships and reviewing activities}
+
+\begin{dated}
+\item[2024–present] Guest editor, \textit{British Journal of Mathematical and Statistical Psychology}\\*
+  Special issue: Bayesian Innovations for Advancing Psychological Research
+\item[2020–2022] Guest editor, \textit{Psychometrika}\\*
+  Special issue: Network Psychometrics in Action
+\item[2019–2024] Book review editor, \textit{Psychometrika}
+\end{dated}
+
+Ad hoc reviewer for journals in psychometrics, statistics, and quantitative
+psychology.
+
+\cvsubsection{Professional memberships}
+
+Psychometric Society; International Society for Bayesian Analysis (ISBA).
+
+\cvsubsection{Institutional service}
+
+\begin{dated}
+\item[2013–2014] Member, Workers' Council, Cito
+\end{dated}
+
+% ---------------------------------------------------------------- Lab members
+\cvsection{Lab members (past* and present)}
+
+\textbf{Postdocs.} Giuseppe Arena; Tessa Blanken*; Don van den Bergh*; Johnny
+van Doorn.
+
+\textbf{PhD candidates.} Edwin Cuellar* (with H. van der Maas and T. Bechger);
+Fabian Dablander* (with E.-J. Wagenmakers and M. Hinnen); Vipasha Goyal (with
+E.-J. Wagenmakers and D. van den Bergh); Quentin F. Gronau* (cum laude, with
+E.-J. Wagenmakers and D. Matzke); Karoline Huth* (cum laude, with A. Goudriaan,
+R. van Holst and J. Luigjes); Sara Keetelaar* (with D. Borsboom); Joost Kruis*
+(with H. van der Maas and G. Maris); Alexander Ly* (cum laude, with E.-J.
+Wagenmakers and D. Matzke); Florian Metwaly (with D. van den Bergh and L.
+Waldorp); Alexandra Sarafoglou* (with E.-J. Wagenmakers and J. Haaf); Emily
+Schutte (with L. Waldorp); Nikola Sekulovski (with E.-J. Wagenmakers); Don van
+den Bergh* (with E.-J. Wagenmakers and A. Ly); Johnny van Doorn* (with E.-J.
+Wagenmakers and A. Ly).
+
+\textbf{Research assistants.} Jan Failenschmid*; Gali Geller; Alexandra Genis*;
+Bence Gergely*; Laura Groot*; Lutz Heil*; Dave Leitritz*; Eve Oostendorp*;
+Milla Pihlajamäki*; Rebeka Prívozníková*.
+
+\textbf{International students.} Thomas Bastelica*.
+
+% ---------------------------------------------------------------- Software
+\cvsection{Software}
+
+\begin{software}
+\textbf{bgms} \detail{(CRAN R package), lead developer}\\
+Bayesian inference and structure learning for Markov random field graphical
+models of binary, ordinal, continuous, and mixed variables. It implements
+No-U-Turn sampling and reversible-jump-type procedures for Bayesian edge and
+effect selection, with C++ backends and parallel computation.\\
+\link{https://cran.r-project.org/package=bgms}{cran.r-project.org/package=bgms}\quad\textperiodcentered\quad
+\link{https://github.com/Bayesian-Graphical-Modelling-Lab/bgms}{github.com/Bayesian-Graphical-Modelling-Lab/bgms}
+\end{software}
+
+\begin{software}
+\textbf{JASP} \detail{Bayesian network modeling module (early team member, lab lead)}\\
+Member of the initial JASP development team (2014–2017). My lab designed and
+maintains the Bayesian graphical network modeling components of JASP, including
+R-based computational backends for Bayesian network inference.\\
+\link{https://jasp-stats.org}{jasp-stats.org}
+\end{software}
+
+\begin{software}
+\textbf{multibridge} \detail{(CRAN R package), contributor}\\
+Bridge sampling for constrained multinomial and binomial models. I helped
+design its core algorithms.\\
+\link{https://CRAN.R-project.org/package=multibridge}{cran.r-project.org/package=multibridge}
+\end{software}
+
+\cvsubsection{From the lab}
+
+Packages written by members of the Bayesian Graphical Modeling Lab.
+
+\begin{software}
+\textbf{easybgm} \detail{(CRAN R package)}\\
+Visualization and extraction tools for Bayesian graphical models fitted with
+bgms, BDgraph, or BGGM.\\
+\link{https://cran.r-project.org/package=easybgm}{cran.r-project.org/package=easybgm}\quad\textperiodcentered\quad
+\link{https://github.com/KarolineHuth/easybgm}{github.com/KarolineHuth/easybgm}
+\end{software}
+
+\begin{software}
+\textbf{designbgm} \detail{(R package)}\\
+Sample size planning for Bayesian graphical models, given a prior elicited from
+a previous study. It currently supports Gaussian graphical models.\\
+\link{https://github.com/Bayesian-Graphical-Modelling-Lab/designbgm}{github.com/Bayesian-Graphical-Modelling-Lab/designbgm}
+\end{software}
+
+\begin{software}
+\textbf{bvarnet} \detail{(CRAN R package)}\\
+Bayesian estimation of multilevel vector autoregressive (VAR) models with Stan,
+for the dynamic networks of intensive longitudinal data.\\
+\link{https://cran.r-project.org/package=bvarnet}{cran.r-project.org/package=bvarnet}
+\end{software}
+
+\cvsubsection{Superseded packages (methodological precursors)}
+
+\begin{software}
+\textbf{rbinnet} \detail{precursor to bgms}\\
+Bayesian inference for binary Markov random field graphical models; superseded
+by bgms.\\
+\link{https://github.com/MaartenMarsman/rbinnet}{github.com/MaartenMarsman/rbinnet}
+\end{software}
+
+\begin{software}
+\textbf{dmhBGM} \detail{prototype implementation (deprecated)}\\
+Double Metropolis–Hastings inference for ordinal MRF models.\\
+\link{https://github.com/MaartenMarsman/dmhBGM}{github.com/MaartenMarsman/dmhBGM}
+\end{software}
+
+% ---------------------------------------------------------------- Publications
+\cvsection{Journal publications}
+
+Submitted papers can be found at
+\link{https://maartenmarsman.com/publications/}{maartenmarsman.com/publications}.
+
+\countdownlist{articles}{type=article}
+
+\cvsection{Book chapters}
+
+\countdownlist{chapters}{type=inbook}
+
+% The parts that only the full version prints are kept in cv/private/, which is
+% not stored on GitHub.
+\iffullcv
+\InputIfFileExists{private/volunteering.tex}{}{}
+\fi
+
+\end{document}

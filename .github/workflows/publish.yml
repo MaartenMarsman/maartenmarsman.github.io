@@ -1,7 +1,8 @@
 name: Build and Deploy Website
 
-# Renders the site with Quarto and publishes it to GitHub Pages. In the
-# repository settings, Pages must have "GitHub Actions" selected as its source.
+# Builds the CV with LaTeX, renders the site with Quarto and publishes it to
+# GitHub Pages. In the repository settings, Pages must have "GitHub Actions"
+# selected as its source.
 
 on:
   push:
@@ -22,6 +23,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # cv/marsman-cv.tex -> cv/marsman-cv.pdf, with the publication lists
+      # drawn from publications.bib. Quarto then copies the PDF into the site.
+      - name: Build CV
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: cv
+          root_file: marsman-cv.tex
+          latexmk_use_lualatex: true
 
       - uses: quarto-dev/quarto-actions/setup@v2
 

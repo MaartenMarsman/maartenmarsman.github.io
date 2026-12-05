@@ -3,95 +3,63 @@ pagetitle: "Maarten Marsman"
 page-layout: custom
 section-divs: false
 toc: false
-css: index.css
-description: |
-  Personal website of Maarten Marsman.
-hide-description: true
+image: images/maarten.jpg
+aliases:
+  - /contact/
+  - /bio/
+  - /presentations/
+  - /cv/
 ---
 
-:::::: {.hero-banner}
+::::: {.profile-band}
+:::: {.content-block .profile}
 
-::::: {.content-block .py-4}
-
-:::: {.hero-text}
-# Maarten Marsman {.mt-1}
-
-### Placeholder: position and affiliation
-
-- Placeholder: first research interest
-- Placeholder: second research interest
-- Placeholder: third research interest
-
-### Placeholder: one sentence about the work.
-
-::: {.grid .gap-3 .pb-3 .pt-4}
-::: {.g-col-12 .g-col-sm-4}
-[Research](research.qmd){.btn-action-primary .btn-action .btn .btn-lg .w-100 role="button"}
-:::
-::: {.g-col-12 .g-col-sm-4 .mb-2}
-[Publications](publications.qmd){.btn-action .btn-secondary .btn .btn-lg .w-100 role="button"}
-:::
-::: {.g-col-12 .g-col-sm-4 .mb-2}
-[Software](software.qmd){.btn-action .btn-secondary .btn .btn-lg .w-100 role="button"}
-:::
+::: {.profile-photo}
+![](images/maarten.jpg){fig-alt="Portrait of Maarten Marsman"}
 :::
 
-::::
+::: {.profile-text}
+# Maarten Marsman
 
-::: {.hero-image}
-![](images/portrait-placeholder.svg){width="250px" fig-alt="Placeholder for a portrait photo."}
-:::
+[Assistant Professor · Psychological Methods, University of Amsterdam]{.profile-position}
 
-:::::
+<!-- Based on the profile paragraph of the CV (September 2026), MM's text of 2026-12-05. -->
+My research focuses on the Bayesian quantification of model uncertainty in network psychometrics. I develop computational methods for Bayesian inference and structure learning in graphical models with high-dimensional model spaces. I work primarily with discrete Markov random fields, whose normalizing constants are intractable, but also with continuous Markov random fields, whose prior distributions are computationally intractable. My work spans algorithm design, method development, and applied modeling.
 
-::::::
-
-:::::: {.alt-background}
-::::: {.content-block}
-
-:::: {.features}
-
-::: {.feature}
-### [Research](research.qmd)
-
-Placeholder: one line about the research lines.
-:::
-
-::: {.feature}
-### [Publications](publications.qmd)
-
-Placeholder: one line about the publication list.
-:::
-
-::: {.feature}
-### [Software](software.qmd)
-
-Placeholder: one line about the software.
-:::
-
-::: {.feature}
-### [Teaching](teaching.qmd)
-
-Placeholder: one line about courses and supervision.
+```{=html}
+<div class="profile-links">
+<a class="chip" href="mailto:m.marsman@uva.nl"><i class="bi bi-envelope" aria-hidden="true"></i> E-mail</a>
+<a class="chip" href="https://scholar.google.com/citations?user=WgN2S4sAAAAJ"><i class="bi bi-mortarboard" aria-hidden="true"></i> Google Scholar</a>
+<a class="chip" href="https://github.com/MaartenMarsman"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+<a class="chip" href="cv/marsman-cv.pdf"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> CV</a>
+<a class="chip" href="https://bayesiangraphicalmodeling.com"><i class="bi bi-people" aria-hidden="true"></i> BGM Lab</a>
+</div>
+```
 :::
 
 ::::
-
 :::::
-::::::
 
-:::::: {.get-started}
-::::: {.content-block}
+::::: {.alt-background}
+:::: {.content-block .home-columns}
 
-### News
+::: {.home-pubs}
+## Selected publications
 
-**YYYY-MM-DD**: Placeholder news item.
+{{< publications keyword=selected limit=5 fallback=recent >}}
 
-**YYYY-MM-DD**: Placeholder news item.
+[All publications →](publications/index.qmd){.section-link}
+:::
 
-### Contact
+::: {.home-software}
+## Software
 
-Placeholder: e-mail address and visiting address.
+```{=html}
+<a class="software-mini" href="https://bayesian-graphical-modelling-lab.github.io/bgms/"><img src="images/software/bgms.svg" alt=""><span><strong>bgms</strong><br>Bayesian analysis of graphical models in R</span></a>
+```
 
+[More software →](software/index.qmd){.section-link}
+:::
+
+::::
 :::::
-::::::

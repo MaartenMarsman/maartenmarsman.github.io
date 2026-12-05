@@ -1,0 +1,5 @@
+---
+title: "Page not found"
+---
+
+This page does not exist. Try the [homepage](/), [Publications](/publications/), [Software](/software/) or [Teaching](/teaching/).

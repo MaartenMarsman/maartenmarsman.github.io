@@ -1,0 +1,36 @@
+---
+title: "Teaching"
+---
+
+## Courses (coordinator and developer)
+
+| | Course | Program |
+|---|---|---|
+| 2026–present | Computational Methods | Research Master's Psychology |
+| 2015–present | Bayesian Statistics | Bachelor specialization Psychological Methods |
+| 2023–2026 | Computational Methods 1 & 2 | Research Master's Psychology |
+| 2021–2023 | Psychometrics | Behavioral Data Science Master's program |
+| 2016–2020 | Mathematical Statistics | Research Master's Psychology |
+
+: {tbl-colwidths="[18,40,42]"}
+
+## Workshops and graduate teaching
+
+| | Course | |
+|---|---|---|
+| 2023–present | Bayesian Graphical Modeling | IOPS graduate school course |
+| 2023–present | Bayesian Graphical Modeling Workshops | Psychosystems Network Analysis Summer and Winter Schools |
+| 2015 | Bayesian Statistics | EPOS Graduate Summer School |
+
+: {tbl-colwidths="[18,40,42]"}
+
+## Supervision
+
+| | |
+|---|---|
+| 2015–present | Research Master theses and internships in Bayesian, computational, and statistical modeling |
+| 2020–present | External internships, Behavioral Data Science Master's program |
+
+: {tbl-colwidths="[18,82]"}
+
+Thesis projects and internships are offered through the [Bayesian Graphical Modeling Lab](https://bayesiangraphicalmodeling.com).

@@ -1,0 +1,19 @@
+---
+title: "Publications"
+toc: true
+toc-title: "Jump to"
+toc-depth: 2
+---
+
+Listed by year, newest first, and within a year by first author. My [Google Scholar page](https://scholar.google.com/citations?user=WgN2S4sAAAAJ) may be more up to date. "Cite" gives each reference in APA style and as BibTeX.
+
+```{=html}
+<div class="pub-filter">
+  <input type="search" id="pub-search" class="form-control" placeholder="Filter by author, title, journal, or year" aria-label="Filter publications">
+</div>
+<div class="pub-filter-count" id="pub-count" aria-live="polite"></div>
+```
+
+{{< publications >}}
+
+<script src="../js/publications.js"></script>

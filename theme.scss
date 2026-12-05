@@ -1,11 +1,14 @@
 /*-- scss:defaults --*/
-$link-color: #39729E;
+
+// Burgundy on white. The same values are set as CSS variables in styles.css.
+$body-color: #2b2f33;
+$link-color: #8A2B3C;
 $link-decoration: none;
-$text-muted: #6a737b;
-
-/*-- scss:rules --*/
-
-/* Remove heading bottom borders */
-.content h2 {
-  border-bottom: none;
-}
+$primary: #8A2B3C;
+$text-muted: #55595d;
+$navbar-bg: #ffffff;
+$navbar-fg: #4a4d50;
+$navbar-hl: #8A2B3C;
+$footer-bg: #ffffff;
+$font-family-sans-serif: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
