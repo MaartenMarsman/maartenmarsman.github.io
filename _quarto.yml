@@ -17,7 +17,7 @@ lang: en
 
 website:
   title: "Maarten Marsman"
-  description: "Maarten Marsman, Psychological Methods, University of Amsterdam. Publications, software and teaching."
+  description: "Maarten Marsman, Psychological Methods, University of Amsterdam. Publications and software."
   site-url: https://maartenmarsman.com
   favicon: images/favicon.svg
   page-navigation: false
@@ -42,8 +42,6 @@ website:
         href: publications/index.qmd
       - text: "Software"
         href: software/index.qmd
-      - text: "Teaching"
-        href: teaching/index.qmd
     tools:
       - icon: github
         href: https://github.com/MaartenMarsman

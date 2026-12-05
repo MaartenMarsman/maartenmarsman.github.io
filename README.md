@@ -8,7 +8,7 @@ The source of [maartenmarsman.com](https://maartenmarsman.com), a Quarto website
 |------|------|
 | Homepage (portrait, biography, links, selected publications, software) | `index.qmd` |
 | Publications (Publications page and the list on the homepage) | `publications.bib` |
-| Software, Teaching | `software/index.qmd`, `teaching/index.qmd` |
+| Software | `software/index.qmd` |
 | CV (the PDF behind the CV button on the homepage) | `cv/marsman-cv.tex` |
 | Colours and fonts | `theme.scss`, `styles.css`, `fonts/` |
 

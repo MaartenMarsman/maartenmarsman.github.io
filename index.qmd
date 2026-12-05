@@ -6,6 +6,7 @@ toc: false
 image: images/maarten.jpg
 aliases:
   - /contact/
+  - /teaching/
   - /bio/
   - /presentations/
   - /cv/
